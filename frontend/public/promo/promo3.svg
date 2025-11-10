@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720">
+  <defs>
+    <radialGradient id="grad3" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#f8c146" />
+      <stop offset="100%" stop-color="#8c1010" />
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="720" fill="url(#grad3)" />
+  <text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" font-size="88" fill="#fafafa" font-family="'Microsoft YaHei', sans-serif">奋进征程</text>
+  <text x="50%" y="62%" dominant-baseline="middle" text-anchor="middle" font-size="42" fill="#fafafa" font-family="'Microsoft YaHei', sans-serif">致敬英雄 续写荣光</text>
+</svg>
+

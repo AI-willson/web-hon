@@ -1,0 +1,29 @@
+[
+  {
+    "id": "red-heritage",
+    "title": "红色记忆 · 精神薪火",
+    "description": "聚焦党史人物与重大事件，检验对红色精神的理解与把握。",
+    "duration": 10,
+    "questionFile": "red-heritage.json",
+    "passingScore": 60,
+    "contact": {
+      "name": "Alice",
+      "email": "alice@honmai.com",
+      "phone": "114514"
+    }
+  },
+  {
+    "id": "technology-power",
+    "title": "科技强军 · 使命在肩",
+    "description": "了解新时代国防科技成果，感受创新驱动的中国力量。",
+    "duration": 10,
+    "questionFile": "technology-power.json",
+    "passingScore": 60,
+    "contact": {
+      "name": "kawa",
+      "email": "kawa@honmai.com",
+      "phone": "1919810"
+    }
+  }
+]
+

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d32f2f" />
+      <stop offset="100%" stop-color="#f8c146" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="720" fill="url(#grad)" />
+  <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-size="96" fill="#fffaf0" font-family="'Microsoft YaHei', sans-serif">红色记忆</text>
+</svg>
+

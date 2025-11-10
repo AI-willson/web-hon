@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>红脉 · 传承</title>
+</head>
+<body>
+    <div id="app">
+        <!-- 视频背景容器 -->
+        <div class="video-container">
+            <video id="background-video" autoplay muted loop playsinline preload="auto">
+                <source src="/video.mp4" type="video/mp4">
+                您的浏览器不支持HTML5视频标签。
+            </video>
+            <!-- 视频遮罩层，用于增强文字可读性 -->
+            <div class="video-overlay"></div>
+        </div>
+
+        <!-- 顶部导航栏 -->
+        <header class="top-header">
+            <div class="header-container">
+                <!-- 搜索框 -->
+                <div class="search-container">
+                    <input 
+                        type="text" 
+                        class="search-input" 
+                        placeholder="搜索..."
+                        id="searchInput"
+                    />
+                    <button class="search-btn" id="searchBtn" type="button" title="搜索">
+                        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="header-actions">
+                    <button class="ai-chat-btn" id="aiChatBtn" title="AI对话">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                        <span>AI对话</span>
+                    </button>
+                    <button class="user-center-btn" id="userCenterBtn" title="个人中心">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- 内容区域 -->
+        <div class="content">
+            <h1>红脉 · 传承</h1>
+            <button class="enter-btn" id="enterHeritageBtn" type="button">踏上红脉之旅</button>
+        </div>
+
+        <!-- 搜索结果容器 -->
+        <div id="searchResults" class="search-results-container"></div>
+
+        <!-- 登录/注册弹层 -->
+        <div class="auth-modal" id="authModal" aria-hidden="true">
+            <div class="auth-modal-backdrop" data-auth-close></div>
+            <div class="auth-modal-content" role="dialog" aria-modal="true">
+                <button class="auth-modal-close" type="button" id="authModalClose" aria-label="关闭">×</button>
+                <div class="auth-modal-header">
+                    <button class="auth-tab-button active" data-auth-tab="login">登录</button>
+                    <button class="auth-tab-button" data-auth-tab="register">注册</button>
+                </div>
+                <div class="auth-modal-body">
+                    <form id="loginForm" class="auth-form" autocomplete="on">
+                        <div class="auth-field">
+                            <label for="loginEmail">邮箱</label>
+                            <input id="loginEmail" name="email" type="email" required placeholder="name@example.com" autocomplete="email" />
+                        </div>
+                        <div class="auth-field">
+                            <label for="loginPassword">密码</label>
+                            <input id="loginPassword" name="password" type="password" required minlength="6" placeholder="不少于6位" autocomplete="current-password" />
+                        </div>
+                        <button type="submit" class="auth-submit">登录</button>
+                    </form>
+
+                    <form id="registerForm" class="auth-form hidden" autocomplete="on">
+                        <div class="auth-field">
+                            <label for="registerEmail">邮箱</label>
+                            <input id="registerEmail" name="email" type="email" required placeholder="name@example.com" autocomplete="email" />
+                        </div>
+                        <div class="auth-field">
+                            <label for="registerPassword">密码</label>
+                            <input id="registerPassword" name="password" type="password" required minlength="6" placeholder="不少于6位" autocomplete="new-password" />
+                        </div>
+                        <div class="auth-field">
+                            <label for="registerDisplayName">昵称（可选）</label>
+                            <input id="registerDisplayName" name="displayName" type="text" maxlength="100" placeholder="展示名称" />
+                        </div>
+                        <button type="submit" class="auth-submit">注册</button>
+                    </form>
+
+                    <div class="auth-profile hidden" id="authProfile">
+                        <p class="auth-profile-title">当前登录</p>
+                        <p class="auth-profile-item"><span>邮箱:</span> <strong id="profileEmail"></strong></p>
+                        <p class="auth-profile-item"><span>昵称:</span> <strong id="profileDisplayName"></strong></p>
+                        <button type="button" class="auth-submit outline" id="logoutBtn">退出登录</button>
+                    </div>
+
+                    <div class="auth-feedback" id="authFeedback" role="status" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>
+

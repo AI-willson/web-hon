@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>红脉 · 传承 - 红色展厅</title>
+  <style>
+    :root {
+      color-scheme: light;
+    }
+
+    body {
+      margin: 0;
+      background: #faf6f4;
+      color: #2d1b16;
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .heritage-feature-section {
+      margin: -280px auto 0;
+      max-width: 1080px;
+      padding: 0 24px 72px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .heritage-feature-title {
+      margin: 0;
+      font-size: 32px;
+      font-weight: 700;
+      text-align: center;
+      color: #b71c1c;
+    }
+
+    .heritage-feature-grid {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+
+    .heritage-feature-item {
+      display: block;
+      position: relative;
+      padding: 36px 24px 32px;
+      text-align: center;
+      background: #ffffff;
+      border-radius: 22px;
+      border: 1px solid rgba(183, 28, 28, 0.1);
+      box-shadow: 0 10px 28px rgba(183, 28, 28, 0.12);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .heritage-feature-item::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      background: radial-gradient(circle at top, rgba(255, 163, 102, 0.1), transparent 55%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .heritage-feature-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px rgba(183, 28, 28, 0.16);
+    }
+
+    .heritage-feature-item:hover::after {
+      opacity: 1;
+    }
+
+    .heritage-feature-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 74px;
+      height: 74px;
+      margin-bottom: 20px;
+      border-radius: 50%;
+      background: #fff6f3;
+      color: #c12524;
+      border: 2px solid #c12524;
+    }
+
+    .heritage-feature-icon svg {
+      width: 34px;
+      height: 34px;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      fill: none;
+    }
+
+    .heritage-feature-item h3 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+      color: #2d1b16;
+    }
+
+    .heritage-feature-item p {
+      margin: 12px 0 0;
+      font-size: 15px;
+      line-height: 1.6;
+      color: #6d5248;
+    }
+
+    .heritage-feature-item.heritage-feature-link {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .heritage-news-section {
+      margin: 36px auto 96px;
+      max-width: 1160px;
+      padding: 48px 24px 56px;
+      background: #ffffff;
+      border-radius: 28px;
+      box-shadow: 0 20px 50px rgba(183, 28, 28, 0.12);
+    }
+
+    .heritage-news-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .heritage-news-title {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 700;
+      color: #b71c1c;
+      letter-spacing: 2px;
+    }
+
+    .heritage-news-sub {
+      margin: 0;
+      font-size: 14px;
+      color: #7a5a4f;
+    }
+
+    .heritage-news-grid {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+
+    .heritage-news-card {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 20px;
+      border-radius: 20px;
+      background: #fff7f4;
+      border: 1px solid rgba(183, 28, 28, 0.08);
+      box-shadow: 0 10px 32px rgba(183, 28, 28, 0.1);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .heritage-news-card.landscape {
+      grid-column: span 2;
+    }
+
+    .heritage-news-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 36px rgba(183, 28, 28, 0.16);
+    }
+
+    .heritage-news-card video {
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
+      background: #000;
+      outline: none;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .heritage-news-card.portrait video {
+      aspect-ratio: 9 / 16;
+    }
+
+    .heritage-news-name {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      color: #2d1b16;
+      word-break: break-word;
+    }
+
+    .heritage-news-fallback {
+      display: none;
+      padding: 24px 18px;
+      border-radius: 16px;
+      background: #fff7f4;
+      border: 1px dashed rgba(183, 28, 28, 0.28);
+      text-align: center;
+      color: #7a5a4f;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .heritage-news-fallback a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: #c12524;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      transition: background 0.2s ease;
+    }
+
+    .heritage-news-fallback a:hover {
+      background: #a81d1c;
+    }
+
+    .heritage-news-card.is-error video {
+      display: none;
+    }
+
+    .heritage-news-card.is-error .heritage-news-fallback {
+      display: block;
+    }
+
+    .heritage-news-empty {
+      display: none;
+      margin: 0;
+      padding: 28px 20px;
+      text-align: center;
+      color: #7a5a4f;
+      background: #fff3ee;
+      border-radius: 18px;
+      border: 1px dashed rgba(183, 28, 28, 0.22);
+      font-size: 15px;
+    }
+
+    .heritage-news-section[data-empty="true"] .heritage-news-grid {
+      display: none;
+    }
+
+    .heritage-news-section[data-empty="true"] .heritage-news-empty {
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      .heritage-feature-section {
+        margin: -140px auto 0;
+        padding: 0 16px 56px;
+      }
+
+      .heritage-news-section {
+        margin: 24px 16px 72px;
+        padding: 32px 20px 40px;
+      }
+
+      .heritage-news-card.landscape {
+        grid-column: span 1;
+      }
+
+      .heritage-news-title {
+        font-size: 26px;
+      }
+    }
+
+    @media (max-width: 1200px) {
+      .heritage-feature-section {
+        margin: -240px auto 0;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .heritage-feature-section {
+        margin: -200px auto 0;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .heritage-feature-section {
+        margin: -160px auto 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .heritage-feature-section {
+        margin: -80px auto 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="heritageApp"></div>
+  <section class="heritage-feature-section" aria-labelledby="heritageFeatureTitle">
+    <div class="heritage-feature-grid">
+      <article class="heritage-feature-item">
+        <span class="heritage-feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 36 36" role="presentation">
+            <path d="M9 30h18" />
+            <path d="M12 24h12" />
+            <path d="M15 18h6" />
+            <path d="M18 6l7 7h-5v7h-4v-7h-5z" />
+          </svg>
+        </span>
+        <h3>重走光辉路</h3>
+        <p>沿着革命足迹，勾勒红色脉络的光辉轨迹</p>
+      </article>
+      <article class="heritage-feature-item">
+        <span class="heritage-feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 36 36" role="presentation">
+            <path d="M12 21v-7a3 3 0 0 1 3-3h1" />
+            <path d="M16 9h3a3 3 0 0 1 3 3v3" />
+            <path d="M22 17.5v-4.5a2 2 0 0 1 2-2h1" />
+            <path d="M10 23s4 6 8 6 8-6 8-6" />
+            <path d="M20 14h3" />
+            <path d="M15 11h3" />
+          </svg>
+        </span>
+        <h3>精神谱系</h3>
+        <p>凝聚奋进力量，把红色精神焕发成时代号召</p>
+      </article>
+      <a class="heritage-feature-item heritage-feature-link" href="/quiz.html">
+        <span class="heritage-feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 36 36" role="presentation">
+            <path d="M8 9h9a5 5 0 0 1 5 5v13" />
+            <path d="M28 9h-9a5 5 0 0 0-5 5v13" />
+            <path d="M12 13h6" />
+            <path d="M24 13h-6" />
+          </svg>
+        </span>
+        <h3>知识竞赛</h3>
+        <p>进入赛事中心，以赛促学，拓展红色文化知识。</p>
+      </a>
+      <a class="heritage-feature-item heritage-feature-link" href="https://www.xuexi.cn/" target="_blank" rel="noopener">
+        <span class="heritage-feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 36 36" role="presentation">
+            <path d="M8 28h20" />
+            <path d="M12 24l5-6 4 3 7-9" />
+            <path d="M25 12h4v4" />
+          </svg>
+        </span>
+        <h3>学习强国</h3>
+        <p>跳转至学习强国官网，随时在线学习充电。</p>
+      </a>
+    </div>
+  </section>
+  <section class="heritage-news-section" aria-labelledby="heritageNewsTitle" data-empty="true">
+    <div class="heritage-news-header">
+      <h2 class="heritage-news-title" id="heritageNewsTitle">今日要闻</h2>
+      <p class="heritage-news-sub">来自红色传承的精选视频集锦</p>
+    </div>
+    <div class="heritage-news-grid" id="heritageNewsList"></div>
+    <p class="heritage-news-empty" id="heritageNewsEmpty">今日暂无要闻视频，敬请期待。</p>
+  </section>
+  <!-- 登录/注册弹层（与首页保持一致） -->
+  <div class="auth-modal" id="authModal" aria-hidden="true">
+    <div class="auth-modal-backdrop" data-auth-close></div>
+    <div class="auth-modal-content" role="dialog" aria-modal="true">
+      <button class="auth-modal-close" type="button" id="authModalClose" aria-label="关闭">×</button>
+      <div class="auth-modal-header">
+        <button class="auth-tab-button active" data-auth-tab="login">登录</button>
+        <button class="auth-tab-button" data-auth-tab="register">注册</button>
+      </div>
+      <div class="auth-modal-body">
+        <form id="loginForm" class="auth-form" autocomplete="on">
+          <div class="auth-field">
+            <label for="loginEmail">邮箱</label>
+            <input id="loginEmail" name="email" type="email" required placeholder="name@example.com" autocomplete="email" />
+          </div>
+          <div class="auth-field">
+            <label for="loginPassword">密码</label>
+            <input id="loginPassword" name="password" type="password" required minlength="6" placeholder="不少于6位" autocomplete="current-password" />
+          </div>
+          <button type="submit" class="auth-submit">登录</button>
+        </form>
+
+        <form id="registerForm" class="auth-form hidden" autocomplete="on">
+          <div class="auth-field">
+            <label for="registerEmail">邮箱</label>
+            <input id="registerEmail" name="email" type="email" required placeholder="name@example.com" autocomplete="email" />
+          </div>
+          <div class="auth-field">
+            <label for="registerPassword">密码</label>
+            <input id="registerPassword" name="password" type="password" required minlength="6" placeholder="不少于6位" autocomplete="new-password" />
+          </div>
+          <div class="auth-field">
+            <label for="registerDisplayName">昵称（可选）</label>
+            <input id="registerDisplayName" name="displayName" type="text" maxlength="100" placeholder="展示名称" />
+          </div>
+          <button type="submit" class="auth-submit">注册</button>
+        </form>
+
+        <div class="auth-profile hidden" id="authProfile">
+          <p class="auth-profile-title">当前登录</p>
+          <p class="auth-profile-item"><span>邮箱:</span> <strong id="profileEmail"></strong></p>
+          <p class="auth-profile-item"><span>昵称:</span> <strong id="profileDisplayName"></strong></p>
+          <button type="button" class="auth-submit outline" id="logoutBtn">退出登录</button>
+        </div>
+
+        <div class="auth-feedback" id="authFeedback" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+  <script type="module">
+    const heritageNewsSection = document.querySelector('.heritage-news-section');
+    if (heritageNewsSection) {
+      heritageNewsSection.dataset.empty = 'true';
+      const newsGrid = heritageNewsSection.querySelector('#heritageNewsList');
+      const newsSource = '/news/news-list.json';
+
+      const fallbackNewsList = [
+        "“不是电磁弹射不好，而是#美国  的电磁弹射不好” 特朗普要“回归蒸汽时代”？专家解读来了（正午国防军事）#航母.mp4",
+        "“全世界”都在学豆腐块……第12届陆军国际学员周，外军学员超认真“复刻”叠#豆腐块 ！ （记者：王珊 薛飞杨 孟宇铭等）.mp4",
+        "#反转  反转再反转，究竟谁是卧底？国防军事频道首部#短剧  《楚河汉界》来了！.mp4",
+        "#日本  自卫队拟明天出发应对熊患。（共同关注）#日本熊灾  #最新消息.mp4",
+        "东南沿海某地，#东部战区 陆军某旅#无人机 实飞训练#现场 （记者：吴慧彤 陈刚 韦婷婷等）.mp4",
+        "中旬抵达#拉美  周边水域！#美国  “福特”号#航母  驶往加勒比海（新闻直播间）#热点.mp4",
+        "为后续远海实战化搜救训练打基础！跨区、跨军种联合训练来了（记者：向济 王硕 陈则源 乔昱凯）#直升机  #着舰  #空军  #海军.mp4",
+        "刷起来！国防军事频道首部#短剧  《楚河汉界》主创邀您入局，一“棋”制胜！.mp4",
+        "发现“敌”机，向我近飞！两栖作战海上先锋，协同训练#现场 ！（记者：龙赞 王磊 黄海涛等）#直升机 #海南舰.mp4",
+        "咱家空间站也太宠了吧！#揭秘 #太空 “中餐厅”如何实现无油烟#烧烤 ～小编：这炉子我也想要！（军情时间到）.mp4",
+        "国台办新发言人张晗亮相！#权威发布.mp4",
+        "大陆将全球通缉“台独”顽固分子沈伯洋？国台办回应！#权威发布.mp4",
+        "太沉浸了！外军学员的《我的好兄弟》唱到心坎里了（记者 王珊 吕晓博 张程翔等）#友谊  #中文.mp4",
+        "已完成全部既定任务，11月5日“神二十”乘组就要回家了！（记者 刘冠青）#中国航天  #最新消息.mp4",
+        "码头遭“敌”精确打击？#南部战区 海军后装保障#演练 来了！（记者：程嘉豪 潘小员 刘丕禄等）.mp4",
+        "神舟二十号载人飞船返回任务将推迟进行！#权威发布.mp4",
+        "老#飞行员  当面致谢，网友修复空军地标有了温暖后续！（军事纪实）.mp4",
+        "航行警告！#南海  部分海域，今日起至6日进行军事训练，禁止驶入！ #权威发布.mp4"
+      ];
+
+      const NEWS_ASSET_BASE = 'https://web-hon-1373448998.cos.ap-guangzhou.myqcloud.com/public/news/';
+
+      const buildAssetUrl = (relativePath) => {
+        const segments = relativePath.split('/').filter(Boolean).map((segment) => encodeURIComponent(segment));
+        return `${NEWS_ASSET_BASE.replace(/\/?$/, '/')}${segments.join('/')}`;
+      };
+
+      const createNewsCard = (inputName) => {
+        const safeName = typeof inputName === 'string' ? inputName.trim() : '';
+        if (!safeName) return null;
+        console.info('创建要闻卡片:', safeName);
+
+        const relativePath = safeName.replace(/^\//, '');
+        const normalizedPath = relativePath.replace(/^encoded\//, '');
+        const pathSegments = normalizedPath.split('/');
+        const fileNameOnly = pathSegments[pathSegments.length - 1] || relativePath;
+        const displayName = fileNameOnly.replace(/\.[^/.]+$/, '');
+        const videoHref = buildAssetUrl(normalizedPath);
+
+        const card = document.createElement('article');
+        card.className = 'heritage-news-card';
+
+        const videoEl = document.createElement('video');
+        videoEl.setAttribute('controls', '');
+        videoEl.setAttribute('preload', 'metadata');
+        videoEl.setAttribute('playsinline', '');
+        videoEl.setAttribute('title', displayName);
+        videoEl.setAttribute('tabindex', '0');
+
+        const titleEl = document.createElement('h3');
+        titleEl.className = 'heritage-news-name';
+        titleEl.textContent = displayName || safeName;
+
+        const fallbackEl = document.createElement('div');
+        fallbackEl.className = 'heritage-news-fallback';
+        fallbackEl.innerHTML = `
+          <p>当前浏览器暂无法播放该视频，可点击下方按钮下载后观看。</p>
+          <a href="${videoHref}" download="${displayName || safeName}" target="_blank" rel="noopener">下载视频</a>
+        `;
+
+        videoEl.addEventListener('error', () => {
+          console.error('视频加载失败:', safeName, videoEl.error);
+          card.classList.add('is-error');
+        });
+
+        card.append(videoEl, fallbackEl, titleEl);
+
+        videoEl.addEventListener('loadedmetadata', () => {
+          const { videoWidth, videoHeight } = videoEl;
+          const orientation = videoWidth >= videoHeight ? 'landscape' : 'portrait';
+          card.classList.remove('landscape', 'portrait');
+          card.classList.add(orientation);
+          videoEl.style.aspectRatio = orientation === 'portrait' ? '9 / 16' : '16 / 9';
+        });
+
+        const sourceEl = document.createElement('source');
+        sourceEl.src = videoHref;
+        sourceEl.type = 'video/mp4';
+        videoEl.appendChild(sourceEl);
+        videoEl.src = videoHref;
+        videoEl.load();
+
+        return card;
+      };
+
+      const renderNews = (items) => {
+        if (!newsGrid) return;
+        newsGrid.innerHTML = '';
+        const fragment = document.createDocumentFragment();
+        console.info('准备渲染今日要闻数量:', items.length);
+        let hasCard = false;
+
+        items.forEach((item) => {
+          const fileName = typeof item === 'string' ? item : item?.file;
+          const card = createNewsCard(fileName);
+          if (card) {
+            fragment.appendChild(card);
+            hasCard = true;
+          }
+        });
+
+        if (hasCard) {
+          newsGrid.appendChild(fragment);
+          heritageNewsSection.dataset.empty = 'false';
+        } else {
+          heritageNewsSection.dataset.empty = 'true';
+        }
+      };
+
+      const loadNews = async () => {
+        let items = [];
+        try {
+          const response = await fetch(newsSource, { cache: 'no-store' });
+          if (!response.ok) {
+            throw new Error(`请求失败: ${response.status}`);
+          }
+          const data = await response.json();
+          items = Array.isArray(data)
+            ? data
+            : Array.isArray(data?.items)
+            ? data.items
+            : [];
+        } catch (error) {
+          console.warn('今日要闻加载失败，将启用内置数据:', error);
+        }
+
+        const list = Array.isArray(items) && items.length ? items : fallbackNewsList;
+        renderNews(list);
+      };
+
+      loadNews();
+    }
+  </script>
+  <script type="module" src="/src/heritage-page.js"></script>
+</body>
+</html>

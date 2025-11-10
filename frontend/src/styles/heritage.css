@@ -1,0 +1,177 @@
+.heritage-app {
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #ffede0 0%, #f8c146 15%, #c62828 55%, #8c1010 100%);
+    display: flex;
+    flex-direction: column;
+    color: #fff5f0;
+    overflow: hidden;
+}
+
+.heritage-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: center;
+    background: rgba(140, 16, 16, 0.85);
+    backdrop-filter: blur(8px);
+}
+
+.heritage-header .header-container {
+    width: 100%;
+    max-width: 1280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    gap: 16px;
+}
+
+.heritage-header .back-home-link {
+    position: absolute;
+    left: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffeade;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    border: 1px solid rgba(255, 230, 214, 0.5);
+    transition: background 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+.heritage-header .back-home-link:hover {
+    background: rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.heritage-header .search-container {
+    flex: 1;
+}
+
+.heritage-header .header-actions {
+    position: absolute;
+    right: 0;
+    display: flex;
+    gap: 12px;
+}
+
+.heritage-banner {
+    margin: 60px auto 0;
+    max-width: 1100px;
+    width: 90%;
+    height: 480px;
+    border-radius: 32px;
+    overflow: hidden;
+    box-shadow: 0 32px 60px rgba(50, 0, 0, 0.45);
+    position: relative;
+}
+
+.heritage-slider {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.heritage-slide {
+    position: absolute;
+    inset: 0;
+    display: none;
+    animation: fadeIn 0.8s ease;
+}
+
+.heritage-slide.active {
+    display: block;
+}
+
+.heritage-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(1.1);
+}
+
+.heritage-caption {
+    position: absolute;
+    left: 32px;
+    bottom: 32px;
+    padding: 18px 24px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(255, 245, 232, 0.78));
+    color: #8c1010;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    max-width: min(70%, 420px);
+}
+
+.heritage-caption h3 {
+    margin: 0 0 8px;
+    font-size: 26px;
+    letter-spacing: 0.12em;
+}
+
+.heritage-caption p {
+    margin: 0;
+    font-size: 16px;
+    letter-spacing: 0.05em;
+}
+
+.heritage-controls {
+    position: absolute;
+    right: 24px;
+    bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.heritage-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.45);
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.heritage-dot.active {
+    transform: scale(1.3);
+    background: #ffe5a0;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(1.02); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@media (max-width: 768px) {
+    .heritage-banner {
+        height: 320px;
+        border-radius: 24px;
+    }
+
+    .heritage-caption {
+        left: 16px;
+        bottom: 16px;
+        padding: 14px 18px;
+        max-width: min(85%, 320px);
+    }
+
+    .heritage-caption h3 {
+        font-size: 20px;
+    }
+
+    .heritage-caption p {
+        font-size: 14px;
+    }
+}
+

@@ -1,0 +1,20 @@
+{
+  "name": "red-web-design-frontend",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "红脉 · 传承 - 前端",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "serve": "vite preview"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}
+
+
+
+
